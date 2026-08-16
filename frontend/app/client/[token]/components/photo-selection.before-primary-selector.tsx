@@ -1,0 +1,76 @@
+"use client";
+
+import { useState } from "react";
+import { saveClientSelection } from "../actions/selection";
+
+type Props = {
+  token: string;
+  photoId: string;
+};
+
+export default function PhotoSelection({
+  token,
+  photoId,
+}: Props) {
+  const [selection, setSelection] = useState<"like" | "dislike" | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  async function select(type: "like" | "dislike") {
+    if (saving) return;
+
+    setSaving(true);
+    setError("");
+
+    try {
+      await saveClientSelection(token, photoId, type);
+      setSelection(type);
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Failed to save selection."
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="mt-3">
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => select("like")}
+          disabled={saving}
+          className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+            selection === "like"
+              ? "bg-violet-500 text-white"
+              : "bg-white/[0.08] text-zinc-300 hover:bg-white/[0.12]"
+          } disabled:opacity-50`}
+        >
+          ♥ Like
+        </button>
+
+        <button
+          type="button"
+          onClick={() => select("dislike")}
+          disabled={saving}
+          className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+            selection === "dislike"
+              ? "bg-red-500/80 text-white"
+              : "bg-white/[0.08] text-zinc-300 hover:bg-white/[0.12]"
+          } disabled:opacity-50`}
+        >
+          ✕ Dislike
+        </button>
+      </div>
+
+      {error && (
+        <p className="mt-2 text-xs text-red-400">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --background: #08070d;
+  --foreground: #f7f5ff;
+  --muted: #a9a4bd;
+
+  --violet: #8b5cf6;
+  --purple: #a855f7;
+  --fuchsia: #ec4899;
+  --cyan: #22d3ee;
+
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.14), transparent 25%),
+    radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.08), transparent 28%),
+    var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: white;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.glow-violet {
+  box-shadow:
+    0 0 40px rgba(139, 92, 246, 0.22),
+    0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.glow-button {
+  box-shadow:
+    0 0 24px rgba(139, 92, 246, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #ffffff 0%, #c4b5fd 45%, #f0abfc 75%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
