@@ -7,14 +7,18 @@ type Props = {
   token: string;
   photoId: string;
   canSelect?: boolean;
+  locked?: boolean;
 };
 
 export default function PhotoSelection({
   token,
   photoId,
   canSelect = true,
+  locked = false,
 }: Props) {
-  const [selection, setSelection] = useState<"like" | "dislike" | null>(null);
+  const [selection, setSelection] = useState<
+    "like" | "dislike" | null
+  >(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -26,8 +30,18 @@ export default function PhotoSelection({
     );
   }
 
+  if (locked) {
+    return (
+      <div className="mt-3 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-center">
+        <p className="text-xs font-semibold text-emerald-300">
+          Selection locked
+        </p>
+      </div>
+    );
+  }
+
   async function select(type: "like" | "dislike") {
-    if (saving) return;
+    if (saving || locked) return;
 
     setSaving(true);
     setError("");

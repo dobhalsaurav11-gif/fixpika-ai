@@ -316,6 +316,7 @@ export default async function ClientGalleryPage({ params }: Props) {
                               token={token}
                               photoId={photo.id}
                               canSelect={isPrimarySelector}
+                              locked={Boolean(project.client_selection_submitted_at)}
                             />
                           </div>
                         </div>

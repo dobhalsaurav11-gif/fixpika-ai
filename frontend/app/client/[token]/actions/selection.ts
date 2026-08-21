@@ -16,7 +16,9 @@ export async function saveClientSelection(
 
   const { data: project, error: projectError } = await supabase
     .from("projects")
-    .select("id, client_access_expires_at")
+    .select(
+      "id, client_access_expires_at, client_selection_submitted_at"
+    )
     .eq("client_access_token", token)
     .single();
 
@@ -30,6 +32,12 @@ export async function saveClientSelection(
 
   if (!expiresAt || expiresAt <= new Date()) {
     throw new Error("Client access has expired.");
+  }
+
+  if (project.client_selection_submitted_at) {
+    throw new Error(
+      "Selection has already been submitted and is locked."
+    );
   }
 
   const cookieStore = await cookies();
